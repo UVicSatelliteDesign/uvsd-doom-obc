@@ -1,8 +1,8 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * File Name          : freertos.c
-  * Description        : Code for freertos applications
+  * @file          : freertos.c
+  * @brief        : Code for freertos applications
   ******************************************************************************
   * @attention
   *
@@ -25,6 +25,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
+#include "semphr.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -45,6 +47,8 @@
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN Variables */
 
+SemaphoreHandle_t sdMutex = NULL;
+
 /* USER CODE END Variables */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -54,6 +58,44 @@
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
+
+int task_communication_center(void)
+{
+
+  for(;;){
+    
+  }
+}
+
+int lock_sd_card(void)
+{
+  // Mutex is not initalized yet
+  if(sdMutex == NULL){
+    return 0;
+  }
+
+  // Waits until the SD card is available
+  if(xSemaphoreTake(sdMutex, portMAX_DELAY) == pdTRUE){
+    return 1;
+  }
+
+  // Mutex is in use at the moment
+  return 0;
+}
+
+
+int unlock_sd_card(void)
+{
+  if(sdMutex != NULL){
+    // Unlock the SD card for other tasks to use
+    if(xSemaphoreGive(sdMutex) == pdTRUE){
+      return 1;
+    }
+  }
+
+  return 0;
+}
+
 
 /* USER CODE END Application */
 
