@@ -61,6 +61,8 @@ void handle_command(void *vpParameters);
 /* Private defines -----------------------------------------------------------*/
 #define TEMP_SENSOR_Pin GPIO_PIN_2
 #define TEMP_SENSOR_GPIO_Port GPIOC
+#define LED_GREEN_Pin GPIO_PIN_0
+#define LED_GREEN_GPIO_Port GPIOB
 #define TTC_TX_WD_Pin GPIO_PIN_2
 #define TTC_TX_WD_GPIO_Port GPIOB
 #define TTC_UART_RX_Pin GPIO_PIN_7
@@ -83,6 +85,8 @@ void handle_command(void *vpParameters);
 #define BMS_I2C_SCL_GPIO_Port GPIOB
 #define BMS_I2C_SDA_Pin GPIO_PIN_11
 #define BMS_I2C_SDA_GPIO_Port GPIOB
+#define LED_RED_Pin GPIO_PIN_14
+#define LED_RED_GPIO_Port GPIOB
 #define SENSOR_I2C_SCL_Pin GPIO_PIN_12
 #define SENSOR_I2C_SCL_GPIO_Port GPIOD
 #define SENSOR_I2C_SDA_Pin GPIO_PIN_13
@@ -111,6 +115,8 @@ void handle_command(void *vpParameters);
 #define JTAG_JTDOSWO_GPIO_Port GPIOB
 #define JTAG_NJTRST_Pin GPIO_PIN_4
 #define JTAG_NJTRST_GPIO_Port GPIOB
+#define LED_YELLOW_Pin GPIO_PIN_1
+#define LED_YELLOW_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
 
