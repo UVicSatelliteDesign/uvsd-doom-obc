@@ -15,8 +15,7 @@
 extern "C" {
 #endif
 
-/** Max body size forwarded from TTC: 246-byte payload minus 1 command byte. */
-#define CMD_MAX_BODY_LEN 245u
+#define MAXIMUM_COMMAND_LENGTH 245u
 
 /**
  * @brief Destination of a command received from TTC.
@@ -87,7 +86,7 @@ CommandStatus_t send_command_to_payload(const doom_command_t *command);
  *                 NULL only when response->length is 0.
  * @return CMD_OK on success, or a CommandStatus_t error code.
  */
-CommandStatus_t send_command_response_to_ttc(const command_response_t *response);
+CommandStatus_t send_command_response_to_TTC(const command_response_t *response);
 
 #ifdef __cplusplus
 }

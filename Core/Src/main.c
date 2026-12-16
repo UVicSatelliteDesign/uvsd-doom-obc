@@ -52,6 +52,7 @@ SD_HandleTypeDef hsd1;
 SPI_HandleTypeDef hspi4;
 
 UART_HandleTypeDef huart7;
+DMA_HandleTypeDef hdma_uart7_rx;
 
 /* Definitions for defaultTask */
 osThreadId_t defaultTaskHandle;
@@ -69,6 +70,7 @@ extern SemaphoreHandle_t sdMutex;
 void SystemClock_Config(void);
 static void MPU_Config(void);
 static void MX_GPIO_Init(void);
+static void MX_DMA_Init(void);
 static void MX_SDMMC1_SD_Init(void);
 static void MX_I2C2_Init(void);
 static void MX_I2C4_Init(void);
@@ -117,6 +119,7 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_FATFS_Init();
   MX_SDMMC1_SD_Init();
   MX_I2C2_Init();
@@ -163,7 +166,7 @@ int main(void)
   xTaskCreate(handle_command,
             "Handle Command",
             configMINIMAL_STACK_SIZE,
-            NULL,
+            (void*) &huart7,		// Passed UART handle as parameter.
             tskIDLE_PRIORITY,
             NULL);
 
@@ -468,6 +471,22 @@ static void MX_UART7_Init(void)
   /* USER CODE BEGIN UART7_Init 2 */
 
   /* USER CODE END UART7_Init 2 */
+
+}
+
+/**
+  * Enable DMA controller clock
+  */
+static void MX_DMA_Init(void)
+{
+
+  /* DMA controller clock enable */
+  __HAL_RCC_DMA1_CLK_ENABLE();
+
+  /* DMA interrupt init */
+  /* DMA1_Stream0_IRQn interrupt configuration */
+  HAL_NVIC_SetPriority(DMA1_Stream0_IRQn, 5, 0);
+  HAL_NVIC_EnableIRQ(DMA1_Stream0_IRQn);
 
 }
 
